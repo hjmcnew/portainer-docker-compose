@@ -28,7 +28,7 @@ jobs:
       - name: Mkdir results-dir
         run: mkdir -p results-dir
       - name: run kics Scan
-        uses: checkmarx/kics-github-action@4a16c2130b02104dc2624c133d5224080e7cc49b # v2.2.1
+        uses: checkmarx/kics-github-action@5452991e26981bafd49ea1b871c116e49b27fdb7 # v2.2.3
         with:
           path: "."
           ignore_on_exit: results
@@ -36,7 +36,7 @@ jobs:
           output_formats: "json,sarif"
       - name: Upload SARIF to code scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           sarif_file: results-dir/results.sarif
           category: kics
